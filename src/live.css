@@ -1,0 +1,374 @@
+.liveCard {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 26px clamp(16px, 4vw, 38px);
+  text-align: center;
+  background: linear-gradient(145deg, #f8fbff, #edf3fb);
+  border: 1px solid #d6e1f0;
+  border-radius: 14px;
+}
+
+.liveHeader {
+  justify-content: center;
+  margin-bottom: 24px;
+  color: #26364d;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.liveMatchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px 24px 68px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  width: 100%;
+}
+
+.liveTeam {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px clamp(10px, 2vw, 22px);
+  overflow: hidden;
+  border: 1px solid #cbd7e8;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 12px #183b6812;
+  color: #102852;
+  font-size: clamp(10px, 1.35vw, 15px);
+  font-weight: 900;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.liveTeam.home {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.liveGoal {
+  display: grid;
+  min-height: 62px;
+  place-items: center;
+  border: 1px solid #d5deea;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 12px #183b6812;
+  color: #111827;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.liveVersus {
+  color: #64748b;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.publicClocks {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.publicClock {
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 18px;
+  border: 1px solid #dce4ef;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.publicClock span {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.publicClock strong {
+  color: #111827;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.publicClock.added strong {
+  color: #c62828;
+}
+
+.clockControls {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.clockControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #dce4ef;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.clockControl.addedControl {
+  border-color: #f0d0d0;
+  background: #fff8f8;
+}
+
+.clockControlTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clockControlTitle span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.clockControlTitle strong {
+  color: #111827;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.addedControl .clockControlTitle strong {
+  color: #c62828;
+}
+
+.clockControlActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.clockControlActions button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.liveSummary {
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.liveSummary strong {
+  padding: 9px 14px;
+  border: 1px solid #dce4ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.liveSummary span {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #e8eef8;
+  font-size: 16px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.gameCard {
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 11px;
+}
+
+.gameCard b {
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.gameCard em {
+  flex: 0 0 34px;
+  min-height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.scheduleRow {
+  column-gap: 16px;
+  row-gap: 10px;
+  padding: 13px 16px;
+  border-radius: 11px;
+}
+
+.scheduleRow b {
+  gap: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.scheduleRow strong {
+  min-width: 72px;
+  padding: 8px 10px;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreEditor {
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.scoreEditor div {
+  gap: 10px;
+}
+
+.scoreEditor b {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 8px 12px;
+  border: 1px solid #dce4ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.scoreEditor input {
+  min-height: 52px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.cloudNotice,
+.loginError {
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 12px 16px;
+  border: 1px solid #e7b7b7;
+  border-radius: 8px;
+  background: #fff4f4;
+  color: #8c2525;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loginError {
+  margin: 14px 0 0;
+}
+
+.passwordInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInput input {
+  padding-right: 48px;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #596273;
+}
+
+.passwordToggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 600px) {
+  .liveCard {
+    padding: 20px 12px;
+  }
+
+  .liveHeader {
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+
+  .liveMatchup {
+    grid-template-columns: minmax(0, 1fr) 42px 14px 42px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .liveTeam {
+    min-height: 56px;
+    padding: 8px 4px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .liveGoal {
+    min-height: 52px;
+    font-size: 20px;
+  }
+
+  .publicClocks {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .publicClock {
+    min-width: 0;
+    flex: 1;
+    padding: 9px 10px;
+  }
+
+  .publicClock strong {
+    font-size: 21px;
+  }
+
+  .clockControl {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clockControlActions {
+    justify-content: stretch;
+  }
+
+  .clockControlActions button {
+    flex: 1 1 130px;
+  }
+
+  .liveSummary {
+    gap: 7px;
+  }
+
+  .liveSummary strong {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
