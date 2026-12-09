@@ -41,7 +41,7 @@ function sortedGroupEntries<T>(groupMap: Record<string, T>): Array<[string, T]> 
   )
 }
 
-function orderGames(games: Game[]): { games: Game[], idMap: Map<number, number> } {
+export function orderGames(games: Game[]): { games: Game[], idMap: Map<number, number> } {
   const ordered = [...games].sort((first, second) => {
     const firstIsGroup = first.phase === 'FASE DE GRUPOS'
     const secondIsGroup = second.phase === 'FASE DE GRUPOS'
@@ -70,7 +70,7 @@ function orderGames(games: Game[]): { games: Game[], idMap: Map<number, number> 
   }
 }
 
-function displayClock(state: SharedClockState, now: number): ClockState {
+export function displayClock(state: SharedClockState, now: number): ClockState {
   const elapsedSeconds = state.elapsedSeconds
     + (state.running && state.startedAt !== null ? Math.floor((now - state.startedAt) / 1000) : 0)
   return {
@@ -142,7 +142,7 @@ function loadGames(storageKey: string, fallback: Game[]): Game[] {
   }
 }
 
-function buildGroupStageGames(config: TournamentGroups, currentGames: Game[]): Game[] {
+export function buildGroupStageGames(config: TournamentGroups, currentGames: Game[]): Game[] {
   const previousGames = new Map<string, Game>()
   for (const game of currentGames.filter(item => item.phase === 'FASE DE GRUPOS')) {
     const key = [game.home, game.away].sort((a, b) => a.localeCompare(b)).join('|')
@@ -258,7 +258,7 @@ function buildGroupStageGames(config: TournamentGroups, currentGames: Game[]): G
   return [...orderedFixtures, ...generatedKnockouts]
 }
 
-function resolveKnockoutTeam(name: string, games: Game[], rowsByGroup: Record<string, Row[]>, depth = 0): string {
+export function resolveKnockoutTeam(name: string, games: Game[], rowsByGroup: Record<string, Row[]>, depth = 0): string {
   if (depth > 16) return name
   const groupPlacement = name.match(/^(\d+)[ºª]\s*GRUPO\s+(.+)$/i)
   if (groupPlacement) {
@@ -333,7 +333,7 @@ function loadRostersByChampionship(): RostersByChampionship {
   return { ruins: loadRosters(), municipal: {} }
 }
 
-function standings(games: Game[], group: string, teams: string[]): Row[] {
+export function standings(games: Game[], group: string, teams: string[]): Row[] {
   const rows: Record<string, Row> = {}
   for (const team of teams) rows[team] = { team, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, s: 0, percent: 0 }
 
