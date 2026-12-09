@@ -1215,6 +1215,11 @@
     gap: 8px;
   }
 
+  .roundSessionMatches .scheduleRow > strong {
+    display: block;
+    justify-self: end;
+  }
+
   .roundSessionMatches .scheduleMeta {
     display: flex;
     align-items: center;
