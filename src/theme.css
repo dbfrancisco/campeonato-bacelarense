@@ -1097,8 +1097,7 @@ footer {
     font-size: 10px;
   }
 
-  .scheduleRow .badge,
-  .scheduleRow strong {
+  .scheduleRow .badge {
     display: none;
   }
 
