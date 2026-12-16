@@ -372,3 +372,36 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 420px) {
+  .liveMatchup {
+    grid-template-columns: minmax(0, 1fr) 38px 12px 38px minmax(0, 1fr);
+  }
+
+  .liveGoal {
+    min-width: 38px;
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .liveVersus {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 320px) {
+  .liveCard {
+    padding-inline: 8px;
+  }
+
+  .liveMatchup {
+    grid-template-columns: minmax(0, 1fr) 34px 10px 34px minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .liveGoal {
+    min-width: 34px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+}

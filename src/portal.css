@@ -1218,7 +1218,13 @@
 
   .roundSessionMatches .scheduleRow > strong {
     display: block;
+    width: 82px;
+    min-width: 82px;
+    max-width: 82px;
+    padding: 8px 6px;
+    font-size: 16px;
     justify-self: end;
+    white-space: nowrap;
   }
 
   .roundSessionMatches .scheduleMeta {
@@ -1290,5 +1296,123 @@
 
   .toolbar:has(.scheduleRoundPager) {
     gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    max-width: calc(100% - 16px);
+  }
+
+  .panel:has(.scheduleCarousel) {
+    padding: 10px 8px;
+  }
+
+  .toolbar:has(.scheduleRoundPager) {
+    align-items: center;
+  }
+
+  .toolbar:has(.scheduleRoundPager) .panelTitle {
+    width: 100%;
+  }
+
+  .scheduleRoundPager strong {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .roundSessionMatches .scheduleRow {
+    column-gap: 6px;
+    padding: 8px;
+  }
+
+  .roundSessionMatches .scheduleMeta {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+  }
+
+  .roundSessionMatches .scheduleMeta span {
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .roundSessionMatches .scheduleMatchup {
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+    gap: 2px;
+    font-size: 11px;
+  }
+
+  .roundSessionMatches .scheduleMatchup em {
+    width: 22px;
+  }
+
+  .roundSessionMatches .scheduleMatchup > span {
+    line-height: 1.25;
+  }
+
+  .roundSessionMatches .badge {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scheduleRow strong {
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    min-height: 36px;
+    padding: 7px 4px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 320px) {
+  main {
+    max-width: calc(100% - 12px);
+  }
+
+  .panel:has(.scheduleCarousel) {
+    padding-inline: 6px;
+  }
+
+  .scheduleRoundPager {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+  }
+
+  .scheduleRoundPager button {
+    width: 32px;
+  }
+
+  .roundSessionMatches .scheduleMeta {
+    grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .roundSessionMatches .scheduleMatchup {
+    grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+    font-size: 10px;
+  }
+
+  .roundSessionMatches .scheduleMatchup em {
+    width: 20px;
+  }
+
+  .roundSessionMatches .badge {
+    font-size: 10px;
+  }
+
+  .scheduleRow strong {
+    width: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    min-height: 34px;
+    padding: 6px 3px;
+    font-size: 13px;
   }
 }
