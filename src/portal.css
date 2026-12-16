@@ -1211,8 +1211,9 @@
 @media (max-width: 800px) {
   .roundSessionMatches .scheduleRow {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
+    padding: 10px;
   }
 
   .roundSessionMatches .scheduleRow > strong {
@@ -1222,11 +1223,72 @@
 
   .roundSessionMatches .scheduleMeta {
     display: flex;
+    grid-column: 1 / -1;
     align-items: center;
     gap: 12px;
   }
 
   .roundSessionMatches .scheduleMatchup {
-    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .roundSessionMatches .scheduleMatchup em {
+    width: 32px;
+  }
+
+  .roundSessionMatches .badge {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .roundSessionMatches .scheduleRow > strong {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 360px) {
+  .scheduleRoundPager {
+    width: 100%;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 4px;
+  }
+
+  .scheduleRoundPager strong {
+    font-size: 16px;
+  }
+
+  .scheduleRoundPager button {
+    width: 36px;
+  }
+
+  .scheduleRoundPager button svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .roundSessionMatches .scheduleMeta {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .roundSessionMatches .scheduleMatchup {
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+    font-size: 11px;
+  }
+
+  .roundSessionMatches .scheduleMatchup em {
+    width: 24px;
+  }
+
+  .roundSessionTitle {
+    padding-inline: 6px;
+  }
+
+  .toolbar:has(.scheduleRoundPager) {
+    gap: 8px;
   }
 }
